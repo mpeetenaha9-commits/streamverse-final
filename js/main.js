@@ -360,9 +360,152 @@ function validateAll(form) {
     return ok;
 }
 
+function resetForm(form) {
+    form.reset();
+    form.querySelectorAll('input[data-rule]').forEach(i => {
+        i.classList.remove('bad', 'good');
+        delete i.dataset.touched;
+    });
+    form.querySelectorAll('.field-err').forEach(e => { e.textContent = ''; });
+}
+
 function goNext() {
     const n = new URLSearchParams(window.location.search).get('next');
     window.location.href = (n && /^[a-z]+\.html$/.test(n)) ? n : 'index.html';
+}
+
+// ================= LOGIN ANIMATION (shown after a successful sign in) =================
+const AUTH_FX_CSS = `
+.auth-form.active{animation:fxFormIn .4s ease}
+@keyframes fxFormIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.auth-card.fx-shake{animation:fxShake .5s}
+@keyframes fxShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+
+html.fx-lock,html.fx-lock body{overflow:hidden}
+#loginFx{position:fixed;inset:0;z-index:200000;background:#0a0a0a;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;animation:fxIn .45s ease forwards}
+@keyframes fxIn{to{opacity:1}}
+#loginFx::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.65));pointer-events:none;z-index:3}
+
+#loginFx .fx-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent-color) 38%,transparent) 0,transparent 55%);opacity:0;transform:scale(.3);animation:fxGlow 3.2s ease-out .1s forwards}
+@keyframes fxGlow{to{opacity:1;transform:scale(1.25)}}
+#loginFx.leave .fx-glow{animation:fxFlash .6s ease forwards}
+@keyframes fxFlash{from{opacity:1;transform:scale(1.25)}to{opacity:1;transform:scale(2.6)}}
+
+#loginFx .fx-rings{position:absolute;inset:0;z-index:1}
+#loginFx .fx-rings i{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border:2px solid var(--accent-color);border-radius:50%;opacity:0;animation:fxRipple 2.4s ease-out infinite}
+#loginFx .fx-rings i:nth-child(2){animation-delay:.6s}
+#loginFx .fx-rings i:nth-child(3){animation-delay:1.2s}
+@keyframes fxRipple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(6);opacity:0}}
+
+#loginFx .fx-particles{position:absolute;inset:0;z-index:1;pointer-events:none}
+#loginFx .fx-particles b{position:absolute;bottom:-12px;border-radius:50%;background:var(--accent-color);box-shadow:0 0 10px var(--accent-color);opacity:0;animation:fxRise var(--dur) ease-in var(--delay) forwards}
+@keyframes fxRise{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-108vh);opacity:0}}
+
+#loginFx .fx-center{position:relative;z-index:2;text-align:center;padding:20px;max-width:92vw}
+#loginFx.leave .fx-center{animation:fxLeave .6s ease forwards}
+@keyframes fxLeave{to{opacity:0;transform:scale(1.15)}}
+
+#loginFx .fx-brand{font-size:.95rem;font-weight:800;letter-spacing:.45em;text-transform:uppercase;color:#d8d8d8;margin-bottom:22px;padding-left:.45em}
+#loginFx .fx-l{display:inline-block;opacity:0;animation:fxLetter .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fxLetter{from{opacity:0;transform:translateY(22px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+#loginFx .fx-ring{width:130px;height:130px;display:block;margin:0 auto 22px;overflow:visible;animation:fxPop .6s ease 1.9s}
+@keyframes fxPop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+#loginFx .fx-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:5}
+#loginFx .fx-arc{fill:none;stroke:var(--accent-color);stroke-width:5;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transform:rotate(-90deg);transform-origin:60px 60px;filter:drop-shadow(0 0 8px var(--accent-color));animation:fxArc 1.6s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes fxArc{to{stroke-dashoffset:0}}
+#loginFx .fx-fill{fill:var(--accent-color);opacity:0;transform:scale(.6);transform-origin:60px 60px;animation:fxFill .4s ease 1.85s forwards}
+@keyframes fxFill{to{opacity:1;transform:scale(1)}}
+#loginFx .fx-check{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:fxCheck .5s ease 1.95s forwards}
+@keyframes fxCheck{to{stroke-dashoffset:0}}
+
+#loginFx .fx-hello{font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:#bdbdbd;margin:0 0 6px;padding-left:.35em}
+#loginFx .fx-name{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;margin:0;color:var(--accent-color);text-shadow:0 0 28px color-mix(in srgb,var(--accent-color) 55%,transparent);word-break:break-word}
+
+#loginFx .fx-status{position:relative;height:1.6em;margin-top:12px;color:#bdbdbd;font-size:.95rem}
+#loginFx .fx-status span{position:absolute;left:0;right:0;opacity:0;animation:fxMsg 1s ease forwards}
+#loginFx .fx-status span:nth-child(1){animation-delay:.2s}
+#loginFx .fx-status span:nth-child(2){animation-delay:1.05s}
+#loginFx .fx-status span:nth-child(3){animation-delay:1.9s;animation-name:fxMsgStay}
+@keyframes fxMsg{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes fxMsgStay{0%{opacity:0;transform:translateY(8px)}30%,100%{opacity:1;transform:none}}
+
+#loginFx .fx-bar{width:min(320px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin:22px auto 0;overflow:hidden}
+#loginFx .fx-bar span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent-color),#fff);animation:fxBar 2.7s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes fxBar{to{transform:scaleX(1)}}
+
+#loginFx.fx-reduce *{animation-duration:.01s !important;animation-delay:0s !important}
+#loginFx.fx-reduce .fx-rings,#loginFx.fx-reduce .fx-particles{display:none}
+#loginFx.fx-reduce .fx-status span:not(:last-child){display:none}
+`;
+
+function injectAuthFX() {
+    if (document.getElementById('authFxStyle')) return;
+    const s = document.createElement('style');
+    s.id = 'authFxStyle';
+    s.textContent = AUTH_FX_CSS;
+    document.head.appendChild(s);
+}
+
+function fxLetters(text, startDelay, step) {
+    return Array.from(String(text)).map((c, i) =>
+        `<span class="fx-l" style="animation-delay:${(startDelay + i * step).toFixed(2)}s">${c === ' ' ? '&nbsp;' : esc(c)}</span>`
+    ).join('');
+}
+
+function playLoginAnimation(user, done) {
+    injectAuthFX();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let particles = '';
+    for (let i = 0; i < 30; i++) {
+        const size = 3 + Math.random() * 5;
+        const dx = (Math.random() * 160 - 80).toFixed(0) + 'px';
+        const dur = (2.2 + Math.random() * 1.6).toFixed(2) + 's';
+        const delay = (Math.random() * 1.4).toFixed(2) + 's';
+        particles += `<b style="left:${(Math.random() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;--dx:${dx};--dur:${dur};--delay:${delay}"></b>`;
+    }
+
+    const fx = document.createElement('div');
+    fx.id = 'loginFx';
+    if (reduce) fx.classList.add('fx-reduce');
+    fx.innerHTML = `
+        <div class="fx-glow"></div>
+        <div class="fx-rings"><i></i><i></i><i></i></div>
+        <div class="fx-particles">${particles}</div>
+        <div class="fx-center">
+            <div class="fx-brand">${fxLetters('StreamVerse', 0.1, 0.05)}</div>
+            <svg class="fx-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="fx-track" cx="60" cy="60" r="52"></circle>
+                <circle class="fx-fill" cx="60" cy="60" r="46"></circle>
+                <circle class="fx-arc" cx="60" cy="60" r="52"></circle>
+                <path class="fx-check" d="M38 62 L54 77 L83 45"></path>
+            </svg>
+            <p class="fx-hello">${fxLetters('Welcome back', 0.5, 0.045)}</p>
+            <h2 class="fx-name">${fxLetters(user.first, 0.95, 0.07)}</h2>
+            <div class="fx-status">
+                <span>Verifying your account...</span>
+                <span>Loading your list...</span>
+                <span>Starting your stream...</span>
+            </div>
+            <div class="fx-bar"><span></span></div>
+        </div>`;
+
+    document.documentElement.classList.add('fx-lock');
+    document.body.appendChild(fx);
+
+    const total = reduce ? 1400 : 3600;
+    setTimeout(() => fx.classList.add('leave'), total - 600);
+    setTimeout(done, total);
+}
+
+function shakeCard() {
+    injectAuthFX();
+    const card = document.querySelector('.auth-card');
+    if (!card) return;
+    card.classList.remove('fx-shake');
+    void card.offsetWidth;
+    card.classList.add('fx-shake');
 }
 
 function initAuth() {
@@ -371,8 +514,10 @@ function initAuth() {
     if (!inForm || !upForm) return;
     if (getUser()) { goNext(); return; }
 
+    injectAuthFX();
     const tabs = document.querySelectorAll('.auth-tab');
     const switchLine = document.getElementById('switchLine');
+    let busy = false;
 
     function show(which) {
         tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === which));
@@ -398,29 +543,35 @@ function initAuth() {
     wireForm(inForm);
     wireForm(upForm);
 
+    // ---- SIGN IN: validate, then play the welcome animation ----
     inForm.addEventListener('submit', e => {
         e.preventDefault();
-        if (!validateAll(inForm)) return;
+        if (busy) return;
+        if (!validateAll(inForm)) { shakeCard(); return; }
         const email = document.getElementById('loginEmail').value.trim().toLowerCase();
         const pass = document.getElementById('loginPassword').value;
         const user = getUsers().find(u => u.email === email);
-        if (!user) { formMsg('No account found with that email. Please sign up first.', 'bad'); return; }
-        if (user.password !== pass) { formMsg('Incorrect password.', 'bad'); return; }
+        if (!user) { formMsg('No account found with that email. Please sign up first.', 'bad'); shakeCard(); return; }
+        if (user.password !== pass) { formMsg('Incorrect password.', 'bad'); shakeCard(); return; }
+        busy = true;
+        formMsg('');
+        const btn = inForm.querySelector('button[type="submit"]');
+        if (btn) btn.disabled = true;
         setSession(user);
-        formMsg('Signed in! Redirecting...', 'good');
-        setTimeout(goNext, 500);
+        playLoginAnimation(user, goNext);
     });
 
+    // ---- SIGN UP: save the account, then send the person to Sign In ----
     upForm.addEventListener('submit', e => {
         e.preventDefault();
         let ok = validateAll(upForm);
         if (!document.getElementById('terms').checked) { formMsg('You must accept the terms to continue.', 'bad'); ok = false; }
-        if (!ok) return;
+        if (!ok) { shakeCard(); return; }
         const email = document.getElementById('email').value.trim().toLowerCase();
         const username = document.getElementById('username').value.trim();
         const users = getUsers();
-        if (users.some(u => u.email === email)) { formMsg('An account with this email already exists.', 'bad'); return; }
-        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) { formMsg('That username is already taken.', 'bad'); return; }
+        if (users.some(u => u.email === email)) { formMsg('An account with this email already exists.', 'bad'); shakeCard(); return; }
+        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) { formMsg('That username is already taken.', 'bad'); shakeCard(); return; }
         const user = {
             first: document.getElementById('firstName').value.trim(),
             last: document.getElementById('lastName').value.trim(),
@@ -430,9 +581,16 @@ function initAuth() {
         };
         users.push(user);
         localStorage.setItem('streamverse_users', JSON.stringify(users));
-        setSession(user);
-        formMsg('Account created! Redirecting...', 'good');
-        setTimeout(goNext, 600);
+
+        // No auto login: go to the Sign In tab with the email filled in
+        resetForm(upForm);
+        show('in');
+        const loginEmail = document.getElementById('loginEmail');
+        loginEmail.value = email;
+        loginEmail.classList.add('good');
+        formMsg('Account created successfully! Please sign in to continue.', 'good');
+        showToast('Account created! Now sign in.');
+        document.getElementById('loginPassword').focus();
     });
 }
 

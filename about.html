@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamVerse | About Us</title>
+  <script>try{if(sessionStorage.getItem('sv_intro')==='1')document.documentElement.classList.add('skip-intro')}catch(e){}</script>
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .about-hero { position: relative; padding: 180px 0 100px; text-align: center; background: linear-gradient(to bottom, rgba(13, 13, 13, 0.7), var(--bg-main)), url('https://images.unsplash.com/photo-1574375927938-d5a98e8efe85?w=1600') center/cover; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .about-hero h1 { font-size: 4.5rem; font-weight: 900; letter-spacing: -2px; background: linear-gradient(to right, #ffffff, #888888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+    .about-hero p { font-size: 1.2rem; color: #b3b3b3; max-width: 600px; margin: 0 auto; }
+    .glass-card { background: rgba(22, 22, 22, 0.6); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 40px 30px; height: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .glass-card:hover { transform: translateY(-10px); border-color: var(--accent-color); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+    .about-icon { font-size: 3rem; color: var(--accent-color); margin-bottom: 20px; display: inline-block; }
+    .stat-number { font-size: 3rem; font-weight: 900; color: white; line-height: 1; margin-bottom: 10px; }
+    .stat-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-color); font-weight: 700; }
+    .avatar-wrapper { width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; background: var(--accent-color); padding: 3px; }
+    .avatar { width: 100%; height: 100%; border-radius: 50%; background-color: #161616; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #666; }
+    .accordion-item { background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; margin-bottom: 15px; border-radius: 10px !important; overflow: hidden; }
+    .accordion-button { background: rgba(22, 22, 22, 0.8) !important; color: white !important; font-weight: 700; box-shadow: none !important; }
+    .accordion-button:not(.collapsed) { color: var(--accent-color) !important; background: rgba(22, 22, 22, 1) !important; }
+    .accordion-body { background: #161616; color: #b3b3b3; line-height: 1.7; }
+    .tech-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px 20px; border-radius: 50px; font-weight: 600; color: #e0e0e0; margin: 5px; transition: all 0.3s ease; }
+    .tech-pill:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+  <!-- CINEMATIC SPLIT PRELOADER -->
+  <div id="cinematic-preloader">
+      <div class="preloader-half top"></div>
+      <div class="preloader-half bottom"></div>
+      <div class="preloader-logo">
+          Stream<span style="color: var(--accent-color);">Verse</span>
+      </div>
+  </div>
+
+  <nav class="navbar modern-navbar px-3 fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-white" href="index.html">Stream<span style="color: var(--accent-color);">Verse</span></a>
+      <div class="ms-auto">
+        <a href="index.html" class="btn-nav-return"><i class="bi bi-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="about-hero">
+      <div class="container fade-up">
+        <span class="badge mb-3" style="background: transparent; color: var(--accent-color); border: 1px solid var(--accent-color);">OUR STORY</span>
+        <h1>We Are StreamVerse.</h1>
+        <p>Redefining the way you experience entertainment. Built by students, designed for the future.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+      <section class="row justify-content-center mb-5 py-5 fade-up">
+        <div class="col-md-8 text-center">
+          <h2 class="display-6 fw-bold mb-4">Our Mission</h2>
+          <p class="fs-5" style="color: #b3b3b3; line-height: 1.8;">
+            StreamVerse is a next-generation streaming platform concept created as a university group project. We designed it to showcase a seamless, ultra-fast user experience using modern web technologies, and it even works without an internet connection. We believe that great design should be intuitive, cinematic, and accessible to everyone. <strong>All media content is for educational demonstration purposes only.</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="row g-4 mb-5 fade-up">
+        <div class="col-md-4">
+          <div class="glass-card text-center">
+            <i class="bi bi-collection-play about-icon"></i>
+            <div class="stat-number">12+</div>
+            <div class="stat-label">Premium Titles</div>
+            <p class="text-muted mt-3 small">Hand-picked movies and series across multiple genres.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card text-center">
+            <i class="bi bi-code-slash about-icon"></i>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Hand-Coded</div>
+            <p class="text-muted mt-3 small">Built from scratch using semantic HTML, CSS, and JavaScript.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card text-center">
+            <i class="bi bi-wifi-off about-icon"></i>
+            <div class="stat-number">Offline</div>
+            <div class="stat-label">Ready</div>
+            <p class="text-muted mt-3 small">Videos and pages are stored locally, so they play with no internet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="text-center mb-5 py-5 fade-up">
+        <h3 class="fw-bold mb-4">Powered By Modern Web Tech</h3>
+        <div class="d-flex flex-wrap justify-content-center">
+          <span class="tech-pill"><i class="bi bi-filetype-html text-warning"></i> HTML5</span>
+          <span class="tech-pill"><i class="bi bi-filetype-css text-success"></i> CSS3</span>
+          <span class="tech-pill"><i class="bi bi-filetype-js text-warning"></i> JavaScript</span>
+          <span class="tech-pill"><i class="bi bi-bootstrap-fill" style="color: #fd7e14;"></i> Bootstrap 5</span>
+          <span class="tech-pill"><i class="bi bi-braces text-danger"></i> LocalStorage</span>
+        </div>
+      </section>
+
+      <section class="mb-5 py-4 fade-up">
+        <div class="text-center mb-5">
+          <h3 class="fw-bold mb-2">Meet The Team</h3>
+          <p class="text-muted">The brilliant minds behind StreamVerse.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4 col-lg-3">
+            <div class="glass-card text-center">
+              <div class="avatar-wrapper"><div class="avatar"><i class="bi bi-person-bounding-box"></i></div></div>
+              <h5 class="text-white fw-bold mb-1">Developer A</h5>
+              <p class="text-muted small mb-3">Lead Frontend</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3">
+            <div class="glass-card text-center">
+              <div class="avatar-wrapper"><div class="avatar"><i class="bi bi-person-gear"></i></div></div>
+              <h5 class="text-white fw-bold mb-1">Developer B</h5>
+              <p class="text-muted small mb-3">JavaScript Logic</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-lg-3">
+            <div class="glass-card text-center">
+              <div class="avatar-wrapper"><div class="avatar"><i class="bi bi-palette"></i></div></div>
+              <h5 class="text-white fw-bold mb-1">Developer C</h5>
+              <p class="text-muted small mb-3">UI/UX & Design</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row justify-content-center mb-5 fade-up">
+        <div class="col-md-8">
+          <div class="text-center mb-4"><h3 class="fw-bold">Frequently Asked Questions</h3></div>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Is this a real streaming service?</button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">No. StreamVerse is a mock-up built by students. Videos play from local files.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Do I need an account to watch?</button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Yes. Create a free account and sign in to watch videos.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How does the "My List" feature work?</button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">We use the browser's built-in <code>localStorage</code> API to save your movies.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CRAZY MODERN FOOTER -->
+  <style>
+    .modern-footer { position: relative; background-color: #0b0b0b; padding: 80px 0 30px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.05); }
+    .modern-footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); opacity: 0.8; box-shadow: 0 0 20px var(--accent-color); }
+    .footer-watermark { position: absolute; bottom: -5%; left: 50%; transform: translateX(-50%); font-size: 15vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); white-space: nowrap; pointer-events: none; z-index: 0; letter-spacing: -5px; }
+    .footer-content { position: relative; z-index: 1; }
+    .newsletter-input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 12px 20px; border-radius: 50px; width: 100%; transition: all 0.3s ease; }
+    .newsletter-input:focus { background: rgba(255, 255, 255, 0.1); border-color: var(--accent-color); box-shadow: 0 0 15px rgba(255, 255, 255, 0.08); outline: none; }
+    .newsletter-btn { position: absolute; right: 5px; top: 5px; background: var(--accent-color); color: white; border: none; border-radius: 50px; padding: 8px 20px; font-weight: bold; transition: 0.3s; }
+    .newsletter-btn:hover { background: white; color: black; }
+    .footer-link { color: #888; text-decoration: none; transition: all 0.3s ease; display: inline-block; margin-bottom: 12px; font-weight: 500; }
+    .footer-link:hover { color: var(--accent-color); transform: translateX(5px); }
+    .social-btn { width: 45px; height: 45px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.05); color: #ccc; font-size: 1.2rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; }
+    .social-btn:hover { background: var(--accent-color); color: white; transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); border-color: var(--accent-color); }
+    .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #666; font-size: 0.9rem; }
+  </style>
+
+  <footer class="modern-footer">
+    <div class="footer-watermark">STREAMVERSE</div>
+    <div class="container footer-content">
+      <div class="row g-5">
+        <div class="col-lg-5 col-md-12">
+          <a class="navbar-brand fw-bold d-flex align-items-center mb-3 text-white fs-3" href="index.html">Stream<span style="color: var(--accent-color);">Verse</span></a>
+          <p class="text-muted small pe-lg-5 mb-4">A next-generation demonstration streaming platform. Built for educational purposes. All media is property of their respective owners.</p>
+          <h6 class="text-white fw-bold mb-3">Join our newsletter</h6>
+          <form id="newsletterForm" class="position-relative" style="max-width: 350px;" novalidate>
+            <input type="email" id="newsletterEmail" class="newsletter-input" maxlength="80" placeholder="Enter your email address">
+            <button type="submit" id="subscribeBtn" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Explore</h6>
+          <div class="d-flex flex-column">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="browse.html" class="footer-link">Browse Catalogue</a>
+            <a href="mylist.html" class="footer-link">My Watchlist</a>
+            <a href="signin.html?tab=up" class="footer-link">Sign Up</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Support</h6>
+          <div class="d-flex flex-column">
+            <a href="about.html" class="footer-link">About & Help</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Follow Us</h6>
+          <div class="d-flex gap-3">
+            <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 StreamVerse. All rights reserved.</p>
+        <p class="mb-0">Designed for University Group Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

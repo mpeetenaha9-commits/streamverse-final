@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamVerse — Explore films, series and documentaries.">
+  <title>StreamVerse | Home</title>
+  <script>try{if(sessionStorage.getItem('sv_intro')==='1')document.documentElement.classList.add('skip-intro')}catch(e){}</script>
+  
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CINEMATIC SPLIT PRELOADER -->
+  <div id="cinematic-preloader">
+      <div class="preloader-half top"></div>
+      <div class="preloader-half bottom"></div>
+      <div class="preloader-logo">
+          Stream<span style="color: var(--accent-color);">Verse</span>
+      </div>
+  </div>
+
+  <!-- HEADER / NAVBAR -->
+  <header>
+    <nav class="navbar navbar-expand-lg modern-navbar px-3 fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center text-white" href="index.html">
+          <img src="images/logo.jpg" alt="StreamVerse Logo" style="height: 35px; margin-right: 10px; border-radius: 4px;" onerror="this.style.display='none'">
+          Stream<span style="color: var(--accent-color);">Verse</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <i class="bi bi-list text-white fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-center gap-2">
+            <li class="nav-item"><a class="nav-link active fw-bold" href="index.html" style="color: var(--accent-color) !important;">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+            <li class="nav-item"><a class="nav-link" href="mylist.html">My List</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item ms-lg-3">
+              <button class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" data-bs-toggle="modal" data-bs-target="#settingsModal" aria-label="Settings" style="width: 40px; height: 40px; border-color: rgba(255,255,255,0.2);">
+                <i class="bi bi-sliders"></i>
+              </button>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary px-4 py-2" href="signin.html" style="background-color: var(--accent-color); border: none; border-radius: 8px;">Sign In</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main style="padding-top: 0;">
+    
+    <!-- CINEMATIC HERO BANNER -->
+    <section class="hero-section" style="background-image: url('https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg');">
+      <div class="container hero-content fade-up">
+        <span class="badge mb-2" style="background: var(--accent-color); letter-spacing: 1px;">FEATURED</span>
+        <h1 class="display-4 fw-bold" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.8);">Interstellar</h1>
+        <p class="lead text-light opacity-75">A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival.</p>
+        <p class="text-muted fw-bold">Sci-Fi • 2014 • 2h 49m</p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="#" data-play="1" class="btn btn-light btn-lg px-4 fw-bold"><i class="bi bi-play-fill fs-5 align-middle"></i> Play Now</a>
+          <a href="browse.html" class="btn btn-outline-light btn-lg px-4" style="backdrop-filter: blur(5px);"><i class="bi bi-info-circle me-2"></i> More Info</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="container mt-4 position-relative z-3 fade-up">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="input-group input-group-lg shadow-lg">
+            <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+            <input type="search" id="homeSearch" class="form-control bg-dark text-white border-secondary" maxlength="40" placeholder="Search movies, series... (Press Enter)" aria-label="Search movies">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC ROWS -->
+    <section class="container my-5 position-relative z-3 fade-up">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0 fw-bold">Trending Now</h2>
+        <a href="browse.html" class="text-decoration-none" style="color: var(--accent-color); font-weight: 600;">See all <i class="bi bi-chevron-right" style="font-size: 0.8rem;"></i></a>
+      </div>
+      <div id="trendingRow" class="movie-row"></div>
+    </section>
+
+    <!-- REDESIGNED PREMIUM PROMO BANNER -->
+    <section class="container my-5 position-relative z-3 fade-up">
+      <style>
+        .premium-banner { position: relative; background: url('https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=1600') center/cover; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(229, 9, 20, 0.2); transition: all 0.4s ease; }
+        .premium-banner:hover { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 60px rgba(229, 9, 20, 0.4); transform: translateY(-5px); }
+        .premium-banner-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.7) 50%, transparent 100%); z-index: 1; }
+        .premium-banner-content { position: relative; z-index: 2; padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+        .premium-badge { background: var(--accent-color); color: white; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; margin-bottom: 15px; display: inline-block; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); }
+        .premium-title { color: white; font-size: 2.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .premium-title span { color: var(--accent-color); }
+        .premium-desc { color: #b3b3b3; font-size: 1.1rem; max-width: 500px; margin-bottom: 30px; }
+        .premium-btn { background: white; color: #000; font-weight: 800; font-size: 1rem; padding: 14px 32px; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .premium-btn:hover { background: var(--accent-color); color: white; transform: scale(1.05); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); }
+        .premium-btn i { transition: transform 0.3s ease; }
+        .premium-btn:hover i { transform: translateX(5px); }
+        @media (max-width: 768px) { .premium-banner-content { padding: 30px 20px; align-items: center; text-align: center; } .premium-title { font-size: 1.8rem; } .premium-desc { font-size: 1rem; } .premium-banner-overlay { background: linear-gradient(0deg, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.7) 100%); } }
+      </style>
+      <div class="premium-banner">
+        <div class="premium-banner-overlay"></div>
+        <div class="premium-banner-content">
+          <span class="premium-badge">StreamVerse Exclusive</span>
+          <h2 class="premium-title">Experience Cinema at Home.<br><span>Create your free account.</span></h2>
+          <p class="premium-desc">Sign up to unlock every title, build your own list and watch anytime.</p>
+          <a href="signin.html?tab=up" class="premium-btn">Join Now <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container my-5 position-relative z-3 fade-up">
+      <h2 class="h4 mb-3 fw-bold">New Releases</h2>
+      <div id="newRow" class="movie-row"></div>
+    </section>
+
+    <section class="container my-5 position-relative z-3 mb-5 fade-up">
+      <h2 class="h4 mb-3 fw-bold">Recommended for You</h2>
+      <div id="recommendedRow" class="movie-row"></div>
+    </section>
+  </main>
+
+  <!-- CRAZY MODERN FOOTER -->
+  <style>
+    .modern-footer { position: relative; background-color: #0b0b0b; padding: 80px 0 30px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.05); }
+    .modern-footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); opacity: 0.8; box-shadow: 0 0 20px var(--accent-color); }
+    .footer-watermark { position: absolute; bottom: -5%; left: 50%; transform: translateX(-50%); font-size: 15vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); white-space: nowrap; pointer-events: none; z-index: 0; letter-spacing: -5px; }
+    .footer-content { position: relative; z-index: 1; }
+    .newsletter-input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 12px 20px; border-radius: 50px; width: 100%; transition: all 0.3s ease; }
+    .newsletter-input:focus { background: rgba(255, 255, 255, 0.1); border-color: var(--accent-color); box-shadow: 0 0 15px rgba(255, 255, 255, 0.08); outline: none; }
+    .newsletter-btn { position: absolute; right: 5px; top: 5px; background: var(--accent-color); color: white; border: none; border-radius: 50px; padding: 8px 20px; font-weight: bold; transition: 0.3s; }
+    .newsletter-btn:hover { background: white; color: black; }
+    .footer-link { color: #888; text-decoration: none; transition: all 0.3s ease; display: inline-block; margin-bottom: 12px; font-weight: 500; }
+    .footer-link:hover { color: var(--accent-color); transform: translateX(5px); }
+    .social-btn { width: 45px; height: 45px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.05); color: #ccc; font-size: 1.2rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; }
+    .social-btn:hover { background: var(--accent-color); color: white; transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); border-color: var(--accent-color); }
+    .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #666; font-size: 0.9rem; }
+  </style>
+
+  <footer class="modern-footer">
+    <div class="footer-watermark">STREAMVERSE</div>
+    <div class="container footer-content">
+      <div class="row g-5">
+        <div class="col-lg-5 col-md-12">
+          <a class="navbar-brand fw-bold d-flex align-items-center mb-3 text-white fs-3" href="index.html">Stream<span style="color: var(--accent-color);">Verse</span></a>
+          <p class="text-muted small pe-lg-5 mb-4">A next-generation demonstration streaming platform. Built for educational purposes. All media is property of their respective owners.</p>
+          <h6 class="text-white fw-bold mb-3">Join our newsletter</h6>
+          <form id="newsletterForm" class="position-relative" style="max-width: 350px;" novalidate>
+            <input type="email" id="newsletterEmail" class="newsletter-input" maxlength="80" placeholder="Enter your email address">
+            <button type="submit" id="subscribeBtn" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Explore</h6>
+          <div class="d-flex flex-column">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="browse.html" class="footer-link">Browse Catalogue</a>
+            <a href="mylist.html" class="footer-link">My Watchlist</a>
+            <a href="signin.html?tab=up" class="footer-link">Sign Up</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Support</h6>
+          <div class="d-flex flex-column">
+            <a href="about.html" class="footer-link">About & Help</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Follow Us</h6>
+          <div class="d-flex gap-3">
+            <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 StreamVerse. All rights reserved.</p>
+        <p class="mb-0">Designed for University Group Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background: #161616; color: white; border: 1px solid rgba(255,255,255,0.1);">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold"><i class="bi bi-sliders me-2" style="color: var(--accent-color);"></i>App Settings</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <h6 class="text-muted small fw-bold mb-3" style="letter-spacing: 1px;">ACCENT COLOR</h6>
+          <div class="d-flex gap-3 mb-4">
+            <button onclick="changeTheme('red')" aria-label="Red" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #e50914; border: 2px solid white;"></button>
+            <button onclick="changeTheme('green')" aria-label="Green" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #28a745;"></button>
+            <button onclick="changeTheme('orange')" aria-label="Orange" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #fd7e14;"></button>
+            <button onclick="changeTheme('gold')" aria-label="Gold" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #f5b301;"></button>
+          </div>
+          <h6 class="text-muted small fw-bold mb-3" style="letter-spacing: 1px;">TEXT SIZE</h6>
+          <div class="btn-group w-100">
+            <button class="btn btn-outline-light" onclick="changeFontSize('small')">A-</button>
+            <button class="btn btn-outline-light" onclick="changeFontSize('medium')">A</button>
+            <button class="btn btn-outline-light" onclick="changeFontSize('large')">A+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

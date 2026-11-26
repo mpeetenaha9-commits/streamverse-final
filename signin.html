@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamVerse | Sign In</title>
+  <script>try{if(sessionStorage.getItem('sv_intro')==='1')document.documentElement.classList.add('skip-intro')}catch(e){}</script>
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .auth-wrapper {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.95)), 
+                  url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=1600&q=80') center/cover;
+      padding: 100px 20px 40px;
+    }
+    .auth-card {
+      background: rgba(22, 22, 22, 0.65); backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px;
+      padding: 50px; width: 100%; max-width: 480px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .input-group-text { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-right: none !important; color: #888 !important; border-radius: 12px 0 0 12px !important; padding-left: 20px; }
+    .auth-input { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-left: none !important; color: #fff !important; border-radius: 0 12px 12px 0 !important; padding: 15px 20px 15px 10px; font-size: 1rem; transition: all 0.3s ease; }
+    .auth-input:focus { background: rgba(255, 255, 255, 0.08) !important; border-color: var(--accent-color) !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.06) !important; }
+    .auth-input:focus + .input-group-text { border-color: var(--accent-color) !important; }
+    .form-label { color: #d1d1d1; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .btn-auth { background: var(--accent-color); color: white; border: none; border-radius: 12px; padding: 16px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .btn-auth:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); color: white; }
+    .divider { display: flex; align-items: center; text-align: center; color: #666; margin: 30px 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .divider:not(:empty)::before { margin-right: 15px; }
+    .divider:not(:empty)::after { margin-left: 15px; }
+    .social-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px; transition: all 0.3s ease; width: 100%; }
+    .social-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
+  </style>
+</head>
+<body>
+
+  <!-- CINEMATIC SPLIT PRELOADER -->
+  <div id="cinematic-preloader">
+      <div class="preloader-half top"></div>
+      <div class="preloader-half bottom"></div>
+      <div class="preloader-logo">
+          Stream<span style="color: var(--accent-color);">Verse</span>
+      </div>
+  </div>
+
+  <nav class="navbar modern-navbar px-3 fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-white" href="index.html">Stream<span style="color: var(--accent-color);">Verse</span></a>
+      <div class="ms-auto">
+        <a href="index.html" class="btn-nav-return"><i class="bi bi-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-wrapper">
+    <div class="auth-card fade-up">
+      <h2 id="authTitle" class="text-center fw-bold mb-2 text-white" style="letter-spacing: -1px;">Welcome Back</h2>
+      <p class="text-center text-muted small mb-4">Sign in or create an account to watch. Accounts are saved in this browser (demo only).</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="in">Sign In</button>
+        <button type="button" class="auth-tab" data-tab="up">Sign Up</button>
+      </div>
+
+      <div id="formMessage" class="d-none"></div>
+
+      <!-- SIGN IN FORM -->
+      <form id="signinForm" class="auth-form active" novalidate autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" id="loginEmail" class="form-control auth-input" data-rule="email" data-allow="email" maxlength="80" placeholder="name@example.com">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" id="loginPassword" class="form-control auth-input" data-rule="loginPassword" data-allow="nospace" maxlength="32" placeholder="Your password">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <button type="submit" class="btn btn-auth w-100 mt-2">Sign In <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" class="auth-form" novalidate autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label" for="firstName">First Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+            <input type="text" id="firstName" class="form-control auth-input" data-rule="first" data-allow="letters" maxlength="30" placeholder="e.g. John">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="lastName">Last Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-badge-fill"></i></span>
+            <input type="text" id="lastName" class="form-control auth-input" data-rule="last" data-allow="letters" maxlength="30" placeholder="e.g. Doe">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" id="username" class="form-control auth-input" data-rule="username" data-allow="alnum" maxlength="15" placeholder="e.g. MovieFan99">
+          </div>
+          <div class="field-hint">3-15 characters: letters, numbers and _ only. Must start with a letter.</div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" id="email" class="form-control auth-input" data-rule="email" data-allow="email" maxlength="80" placeholder="name@example.com">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" id="password" class="form-control auth-input" data-rule="password" data-allow="nospace" maxlength="32" placeholder="Create a password">
+          </div>
+          <div class="field-hint">8+ characters with uppercase, lowercase, a number and a special character.</div>
+          <div class="field-err"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+            <input type="password" id="confirmPassword" class="form-control auth-input" data-rule="confirm" data-allow="nospace" maxlength="32" placeholder="Re-enter password">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="terms">
+          <label class="form-check-label small" for="terms">I accept the terms and conditions</label>
+        </div>
+        <button type="submit" class="btn btn-auth w-100 mt-2">Create Account <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+
+      <div class="divider">Or continue with</div>
+      <div class="d-flex gap-3">
+        <button type="button" class="social-btn text-white d-flex justify-content-center align-items-center gap-2"><i class="bi bi-google text-danger"></i> Google</button>
+        <button type="button" class="social-btn text-white d-flex justify-content-center align-items-center gap-2"><i class="bi bi-apple"></i> Apple</button>
+      </div>
+
+      <p id="switchLine" class="text-center text-muted small mt-4 mb-0">Don't have an account? <a href="#" data-switch="up" style="color: var(--accent-color); font-weight: bold;">Sign Up</a></p>
+    </div>
+  </main>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamVerse | My List</title>
+  <script>try{if(sessionStorage.getItem('sv_intro')==='1')document.documentElement.classList.add('skip-intro')}catch(e){}</script>
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CINEMATIC SPLIT PRELOADER -->
+  <div id="cinematic-preloader">
+      <div class="preloader-half top"></div>
+      <div class="preloader-half bottom"></div>
+      <div class="preloader-logo">
+          Stream<span style="color: var(--accent-color);">Verse</span>
+      </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg modern-navbar px-3 fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center text-white" href="index.html">
+        Stream<span style="color: var(--accent-color);">Verse</span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><i class="bi bi-list text-white fs-2"></i></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="browse.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="mylist.html" style="color: var(--accent-color) !important;">My List</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item ms-lg-3"><button class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" data-bs-toggle="modal" data-bs-target="#settingsModal" style="width: 40px; height: 40px;"><i class="bi bi-sliders"></i></button></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary px-4 py-2" href="signin.html" style="background-color: var(--accent-color); border: none; border-radius: 8px;">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top: 100px; min-height: 80vh;">
+    <div class="container">
+      <h1 class="h2 fw-bold mb-4 fade-up">My List</h1>
+      <div id="myListGrid" class="row g-4 mb-5"></div>
+    </div>
+  </main>
+
+  <!-- CRAZY MODERN FOOTER -->
+  <style>
+    .modern-footer { position: relative; background-color: #0b0b0b; padding: 80px 0 30px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.05); }
+    .modern-footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); opacity: 0.8; box-shadow: 0 0 20px var(--accent-color); }
+    .footer-watermark { position: absolute; bottom: -5%; left: 50%; transform: translateX(-50%); font-size: 15vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); white-space: nowrap; pointer-events: none; z-index: 0; letter-spacing: -5px; }
+    .footer-content { position: relative; z-index: 1; }
+    .newsletter-input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 12px 20px; border-radius: 50px; width: 100%; transition: all 0.3s ease; }
+    .newsletter-input:focus { background: rgba(255, 255, 255, 0.1); border-color: var(--accent-color); box-shadow: 0 0 15px rgba(255, 255, 255, 0.08); outline: none; }
+    .newsletter-btn { position: absolute; right: 5px; top: 5px; background: var(--accent-color); color: white; border: none; border-radius: 50px; padding: 8px 20px; font-weight: bold; transition: 0.3s; }
+    .newsletter-btn:hover { background: white; color: black; }
+    .footer-link { color: #888; text-decoration: none; transition: all 0.3s ease; display: inline-block; margin-bottom: 12px; font-weight: 500; }
+    .footer-link:hover { color: var(--accent-color); transform: translateX(5px); }
+    .social-btn { width: 45px; height: 45px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.05); color: #ccc; font-size: 1.2rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; }
+    .social-btn:hover { background: var(--accent-color); color: white; transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); border-color: var(--accent-color); }
+    .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: #666; font-size: 0.9rem; }
+  </style>
+
+  <footer class="modern-footer">
+    <div class="footer-watermark">STREAMVERSE</div>
+    <div class="container footer-content">
+      <div class="row g-5">
+        <div class="col-lg-5 col-md-12">
+          <a class="navbar-brand fw-bold d-flex align-items-center mb-3 text-white fs-3" href="index.html">Stream<span style="color: var(--accent-color);">Verse</span></a>
+          <p class="text-muted small pe-lg-5 mb-4">A next-generation demonstration streaming platform. Built for educational purposes. All media is property of their respective owners.</p>
+          <h6 class="text-white fw-bold mb-3">Join our newsletter</h6>
+          <form id="newsletterForm" class="position-relative" style="max-width: 350px;" novalidate>
+            <input type="email" id="newsletterEmail" class="newsletter-input" maxlength="80" placeholder="Enter your email address">
+            <button type="submit" id="subscribeBtn" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Explore</h6>
+          <div class="d-flex flex-column">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="browse.html" class="footer-link">Browse Catalogue</a>
+            <a href="mylist.html" class="footer-link">My Watchlist</a>
+            <a href="signin.html?tab=up" class="footer-link">Sign Up</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Support</h6>
+          <div class="d-flex flex-column">
+            <a href="about.html" class="footer-link">About & Help</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-12">
+          <h6 class="text-uppercase fw-bold mb-4 text-white" style="letter-spacing: 1px;">Follow Us</h6>
+          <div class="d-flex gap-3">
+            <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 StreamVerse. All rights reserved.</p>
+        <p class="mb-0">Designed for University Group Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background: #161616; color: white;">
+        <div class="modal-body p-4 text-center">
+            <h5 class="mb-3">App Settings</h5>
+            <div class="d-flex gap-3 justify-content-center mb-3">
+                <button onclick="changeTheme('red')" aria-label="Red" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #e50914;"></button>
+                <button onclick="changeTheme('green')" aria-label="Green" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #28a745;"></button>
+                <button onclick="changeTheme('orange')" aria-label="Orange" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #fd7e14;"></button>
+                <button onclick="changeTheme('gold')" aria-label="Gold" class="btn p-0 rounded-circle" style="width: 40px; height: 40px; background: #f5b301;"></button>
+            </div>
+            <button class="btn btn-outline-light btn-sm" onclick="changeFontSize('small')">Small Text</button>
+            <button class="btn btn-outline-light btn-sm" onclick="changeFontSize('medium')">Normal Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
